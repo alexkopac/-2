@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Marker {
+
+        constructor(color, inkPercentage = 100) {
+        this.color = color;
+        this.inkPercentage = inkPercentage;
+    }
+
+    print(text) {
+        let contentToPrint = "";
+        
+        for (let char of text) {
+            if (this.inkPercentage <= 0) {
+                console.log("Чорнила закінчилися!");
+                break;
+            }
+
+            contentToPrint += char;
+
+            
+            if (char !== " ") {
+                this.inkPercentage -= 0.5;
+            }
+        }
+
+        
+        console.log(`%c${contentToPrint}`, `color: ${this.color}; font-weight: bold; font-size: 14px;`);
+        console.log(`(Залишок чорнил: ${this.inkPercentage}%)`);
+    }
+}
+
+class RefillableMarker extends Marker {
+    refill() {
+        this.inkPercentage = 100;
+        console.log(`Маркер кольору ${this.color} заправлено!`);
+    }
+}
+
+
+
+
+const simpleMarker = new Marker("blue", 2); 
+simpleMarker.print("Привіт, цей текст обірветься бо мало чорнил"); 
+
+
+const myMarker = new RefillableMarker("red");
+
+myMarker.print("Це текст червоним маркером.");
+myMarker.print("Пишемо ще трохи тексту...");
+myMarker.refill(); 
+myMarker.print("Тепер маркер знову повний!");
+    </script>
+</body>
+</html>
